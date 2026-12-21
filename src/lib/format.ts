@@ -2,11 +2,11 @@ import { toUnicode } from 'punycode';
 import { DEFAULT_CURRENCY } from './constants';
 
 export function parseTime(val: number) {
-  const days = ~~(val / 86400);
-  const hours = ~~(val / 3600) - days * 24;
-  const minutes = ~~(val / 60) - days * 1440 - hours * 60;
-  const seconds = ~~val - days * 86400 - hours * 3600 - minutes * 60;
-  const ms = (val - ~~val) * 1000;
+  const days = Math.trunc(val / 86400);
+  const hours = Math.trunc(val / 3600) - days * 24;
+  const minutes = Math.trunc(val / 60) - days * 1440 - hours * 60;
+  const seconds = Math.trunc(val) - days * 86400 - hours * 3600 - minutes * 60;
+  const ms = (val - Math.trunc(val)) * 1000;
 
   return {
     days,
