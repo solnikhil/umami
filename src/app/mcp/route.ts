@@ -26,8 +26,15 @@ const handler = createUmamiMcpHttpHandler({
   logger,
   onerror: error => log('handler error: %s', error?.message),
   createClient: (authInfo, ctx) => {
-    const baseUrl = getBaseUrl(ctx.requestInfo?.headers).toString().replace(/\/+$/, '');
-    const basePath = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
+    let baseUrl = getBaseUrl(ctx.requestInfo?.headers).toString();
+    while (baseUrl.endsWith('/')) {
+      baseUrl = baseUrl.slice(0, -1);
+    }
+
+    let basePath = (process.env.BASE_PATH ?? '');
+    while (basePath.endsWith('/')) {
+      basePath = basePath.slice(0, -1);
+    }
 
     // @umami/mcp resolves its declared api-client dependency independently.
     // Both copies use the same public client API, but TypeScript treats their
