@@ -574,7 +574,7 @@ function getSessionPropertyFilterQuery(
     switch (dataType) {
       case DATA_TYPE.number: {
         const col = 'number_value';
-        params[valParam] = parseFloat(value) || 0;
+        params[valParam] = Number.parseFloat(value) || 0;
         const opMap: Record<string, string> = {
           [OPERATORS.equals]: `${col} = {${valParam}:Float64}`,
           [OPERATORS.notEquals]: `${col} != {${valParam}:Float64}`,
