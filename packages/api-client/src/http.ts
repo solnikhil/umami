@@ -20,15 +20,36 @@ export function stripApiPrefix(path: string) {
 }
 
 export function buildPath(template: string, params: Record<string, unknown>) {
-  return template.replace(/\{([^}]+)}/g, (_, name: string) => {
+  let result = '';
+  let i = 0;
+
+  while (i < template.length) {
+    const openIdx = template.indexOf('{', i);
+
+    if (openIdx === -1) {
+      result += template.slice(i);
+      break;
+    }
+
+    result += template.slice(i, openIdx);
+
+    const closeIdx = template.indexOf('}', openIdx);
+    if (closeIdx === -1) {
+      throw new Error(`Invalid template: unmatched "{" at position ${openIdx}`);
+    }
+
+    const name = template.slice(openIdx + 1, closeIdx);
     const value = params[name];
 
     if (value === undefined || value === null || value === '') {
       throw new Error(`Missing required path parameter "${name}" for ${template}`);
     }
 
-    return encodeURIComponent(String(value));
-  });
+    result += encodeURIComponent(String(value));
+    i = closeIdx + 1;
+  }
+
+  return result;
 }
 
 export function appendQuery(search: URLSearchParams, key: string, value: QueryValue) {
