@@ -150,9 +150,19 @@ export function parsePropertyFilters(
     const withoutPrefix = key.slice(prefix.length + 1);
     // A name that ends in a digit or a dot is serialized with an explicit ".<index>" suffix, so its
     // own digits are kept. Other keys carry the index as bare trailing digits.
-    const propertyName = /\.\d+$/.test(withoutPrefix)
-      ? withoutPrefix.replace(/\.\d+$/, '')
-      : withoutPrefix.replace(/\d+$/, '');
+    let propertyName: string;
+    if (/\.\d+$/.test(withoutPrefix)) {
+      propertyName = withoutPrefix.replace(/\.\d+$/, '');
+    } else {
+      // Remove trailing digits using linear-time string operations instead of regex
+      let endPos = withoutPrefix.length;
+      while (endPos > 0) {
+        const charCode = withoutPrefix.charCodeAt(endPos - 1);
+        if (charCode < 48 || charCode > 57) break; // 48-57 are ASCII codes for '0'-'9'
+        endPos--;
+      }
+      propertyName = withoutPrefix.slice(0, endPos);
+    }
     const prefixedDotMatch = stringValue.match(/^(\d+)\.([^.]+)\.(.*)$/);
     const untypedDotMatch = stringValue.match(/^([^.]+)\.(.*)$/);
     const explicitDataType = prefixedDotMatch ? Number(prefixedDotMatch[1]) : undefined;
