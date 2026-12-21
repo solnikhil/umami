@@ -11,7 +11,18 @@ function normalizeBasePath(basePath?: string) {
     return '';
   }
 
-  return `/${basePath.replace(/^\/+|\/+$/g, '')}`;
+  // Trim leading and trailing slashes using linear-time scan
+  let start = 0;
+  while (start < basePath.length && basePath[start] === '/') {
+    start++;
+  }
+
+  let end = basePath.length;
+  while (end > start && basePath[end - 1] === '/') {
+    end--;
+  }
+
+  return `/${basePath.slice(start, end)}`;
 }
 
 export function matchesConfiguredPath(
