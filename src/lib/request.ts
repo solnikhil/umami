@@ -40,12 +40,27 @@ export async function parseRequest(
     } else if (isGet) {
       query = result.data;
 
+      // Helper: check if character is a digit
+      const isDigit = (c: string) => c >= '0' && c <= '9';
+      // Helper: check if all chars from startIdx are digits (linear-time scan)
+      const restIsDigits = (s: string, startIdx: number) => {
+        if (startIdx >= s.length) return false;
+        for (let i = startIdx; i < s.length; i++) {
+          if (!isDigit(s[i])) return false;
+        }
+        return true;
+      };
+
       // Re-add dynamic params stripped by Zod schema: suffixed filter params (browser1, os2)
       for (const key of Object.keys(rawQuery)) {
-        if (
-          (/\d+$/.test(key) || /^pf_/.test(key) || /^epf\d+$/.test(key) || /^spf\d+$/.test(key)) &&
-          !(key in query)
-        ) {
+        // Linear-time check: ends with digit, or matches pf_, epf<digits>, spf<digits>
+        const matchesPattern =
+          (key.length > 0 && isDigit(key[key.length - 1])) ||
+          key.startsWith('pf_') ||
+          (key.startsWith('epf') && restIsDigits(key, 3)) ||
+          (key.startsWith('spf') && restIsDigits(key, 3));
+
+        if (matchesPattern && !(key in query)) {
           query[key] = rawQuery[key];
         }
       }
