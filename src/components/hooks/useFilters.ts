@@ -62,7 +62,11 @@ export function useFilters() {
 
   const filters = allowFilter
     ? Object.keys(query).reduce((arr, key) => {
-        const baseName = key.replace(/\d+$/, '');
+        let endIndex = key.length;
+        while (endIndex > 0 && key[endIndex - 1] >= '0' && key[endIndex - 1] <= '9') {
+          endIndex--;
+        }
+        const baseName = key.slice(0, endIndex);
         if (FILTER_COLUMNS[baseName]) {
           let operator = 'eq';
           let value = safeDecodeURIComponent(query[key]);
