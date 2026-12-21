@@ -14,7 +14,18 @@ export function getShareTheme(parameters?: ShareParameters | null): ShareTheme |
 }
 
 export function excludeShareFilterParam(key: string) {
-  const baseName = key.replace(/\d+$/, '');
+  let endOfBaseName = key.length;
+  
+  for (let i = key.length - 1; i >= 0; i--) {
+    const code = key.charCodeAt(i);
+    if (code >= 48 && code <= 57) { // '0' to '9'
+      endOfBaseName = i;
+    } else {
+      break;
+    }
+  }
+  
+  const baseName = key.slice(0, endOfBaseName);
 
   return baseName in FILTER_COLUMNS || FILTER_QUERY_PARAMS.has(key);
 }
