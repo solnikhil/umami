@@ -27,9 +27,9 @@ export function hex2RGB(color: string, min: number = 0, max: number = 255) {
     return Math.floor((num / 255) * diff + min);
   };
 
-  const r = normalize(parseInt(c.substring(0, 2), 16));
-  const g = normalize(parseInt(c.substring(2, 4), 16));
-  const b = normalize(parseInt(c.substring(4, 6), 16));
+  const r = normalize(Number.parseInt(c.substring(0, 2), 16));
+  const g = normalize(Number.parseInt(c.substring(2, 4), 16));
+  const b = normalize(Number.parseInt(c.substring(4, 6), 16));
 
   return { r, g, b };
 }
