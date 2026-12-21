@@ -76,7 +76,11 @@ export function filtersObjectToArray(filters: QueryFilters, options: QueryOption
       return arr;
     }
 
-    const baseName = key.replace(/\d+$/, '');
+    let i = key.length - 1;
+    while (i >= 0 && key[i] >= '0' && key[i] <= '9') {
+      i--;
+    }
+    const baseName = key.slice(0, i + 1);
     const paramName = key !== baseName ? key : undefined;
 
     // Object filters come from request bodies. Only operator and value are taken from the
