@@ -6,7 +6,11 @@ type ApiUrlOptions = {
 const APP_ROUTE_PATTERNS: RegExp[] = [/^\/auth(\/|$)/];
 
 function trimTrailingSlash(value: string) {
-  return value.replace(/\/+$/, '');
+  let end = value.length;
+  while (end > 0 && value[end - 1] === '/') {
+    end--;
+  }
+  return value.slice(0, end);
 }
 
 function trimLeadingSlash(value: string) {
