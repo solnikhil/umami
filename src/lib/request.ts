@@ -115,7 +115,11 @@ export function getRequestFilters(query: Record<string, any>) {
   const result: Record<string, any> = {};
 
   for (const key of Object.keys(query)) {
-    const baseName = key.replace(/\d+$/, '');
+    let endIndex = key.length;
+    while (endIndex > 0 && key.charCodeAt(endIndex - 1) >= 48 && key.charCodeAt(endIndex - 1) <= 57) {
+      endIndex--;
+    }
+    const baseName = key.slice(0, endIndex);
     if (baseName in FILTER_COLUMNS) {
       result[key] = query[key];
     }
