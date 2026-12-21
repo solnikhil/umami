@@ -43,7 +43,7 @@ export function getDataType(value: any): string {
 
 export function getStringValue(value: string, dataType: number) {
   if (dataType === DATA_TYPE.number) {
-    return parseFloat(value).toFixed(4);
+    return Number.parseFloat(value).toFixed(4);
   }
 
   if (dataType === DATA_TYPE.date) {
