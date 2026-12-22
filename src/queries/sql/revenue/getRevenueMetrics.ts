@@ -438,7 +438,16 @@ function getAttributionMatch(
 ) {
   const attributionFilters = Object.fromEntries(
     Object.entries(filters).filter(
-      ([key]) => key === 'match' || ATTRIBUTION_FILTERS.includes(key.replace(/\d+$/, '')),
+      ([key]) => {
+        if (key === 'match') return true;
+        // Linear-time trimming of trailing digits without regex backtracking
+        let i = key.length;
+        while (i > 0 && key[i - 1] >= '0' && key[i - 1] <= '9') {
+          i--;
+        }
+        const baseKey = key.slice(0, i);
+        return ATTRIBUTION_FILTERS.includes(baseKey);
+      },
     ),
   );
 
