@@ -12,14 +12,14 @@ import { EventsChart } from '@/components/metrics/EventsChart';
 export function TestConsolePage({ websiteId }: { websiteId: string }) {
   const { data } = useWebsiteQuery(websiteId);
 
-  function handleRunScript() {
-    window.umami.track(props => ({
+  async function handleRunScript() {
+    await window.umami.track(props => ({
       ...props,
       url: '/page-view',
       referrer: 'https://www.google.com',
     }));
-    window.umami.track('track-event-no-data');
-    window.umami.track('track-event-with-data', {
+    await window.umami.track('track-event-no-data');
+    await window.umami.track('track-event-with-data', {
       test: 'test-data',
       boolean: true,
       booleanError: 'true',
