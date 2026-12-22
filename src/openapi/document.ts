@@ -43,7 +43,7 @@ function getDocumentTags(paths: ZodOpenApiPathsObject) {
     });
   });
 
-  return [...names].sort().map(name => ({ name }));
+  return [...names].sort((a, b) => a.localeCompare(b)).map(name => ({ name }));
 }
 
 export async function buildOpenApiDocument(
