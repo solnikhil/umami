@@ -763,7 +763,14 @@ function getHeatmapPathFilters(filters: QueryFilters) {
 
 function omitHeatmapPathFilters(filters: QueryFilters): QueryFilters {
   return Object.fromEntries(
-    Object.entries(filters).filter(([key]) => key.replace(/\d+$/, '') !== 'path'),
+    Object.entries(filters).filter(([key]) => {
+      // Remove trailing digits linearly without regex backtracking
+      let idx = key.length - 1;
+      while (idx >= 0 && key.charCodeAt(idx) >= 48 && key.charCodeAt(idx) <= 57) {
+        idx--;
+      }
+      return key.slice(0, idx + 1) !== 'path';
+    }),
   ) as QueryFilters;
 }
 
