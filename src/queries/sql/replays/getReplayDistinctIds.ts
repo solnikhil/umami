@@ -34,7 +34,7 @@ export async function getReplayDistinctIds(
   }
 
   return Object.fromEntries(
-    visitIds.map(visitId => [visitId, [...(linked[visitId] ?? own[visitId] ?? [])].sort()]),
+    visitIds.map(visitId => [visitId, [...(linked[visitId] ?? own[visitId] ?? [])].sort((a, b) => a.localeCompare(b))]),
   );
 }
 
