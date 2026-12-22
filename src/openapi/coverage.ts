@@ -18,7 +18,7 @@ export interface ContractCoverage {
 }
 
 function getExpectedPathParameters(path: string) {
-  return [...path.matchAll(/\{([^}]+)}/g)].map(match => match[1]).sort();
+  return [...path.matchAll(/\{([^}]+)}/g)].map(match => match[1]).sort((a, b) => a.localeCompare(b));
 }
 
 function getContractPathParameters(contract: ApiOperationContract) {
