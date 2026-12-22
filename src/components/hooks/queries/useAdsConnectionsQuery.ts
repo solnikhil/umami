@@ -18,7 +18,14 @@ function getQueryUrl() {
   const base =
     process.env.cloudUrl || (typeof window !== 'undefined' ? window.location.origin : '');
 
-  return `${base.replace(/\/+$/, '')}/api/integrations/ads/connections`;
+  // Trim trailing slashes with linear-time string scanning (no backtracking regex)
+  let i = base.length - 1;
+  while (i >= 0 && base[i] === '/') {
+    i--;
+  }
+  const trimmedBase = base.slice(0, i + 1);
+
+  return `${trimmedBase}/api/integrations/ads/connections`;
 }
 
 /** The ad accounts connected to a website, newest first. */
