@@ -8,17 +8,70 @@ export function normalizeError(payload: ErrorPayload) {
   const frames: ErrorFrame[] = [];
   for (const line of stack.split('\n').slice(0, 51)) {
     // V8: at fn (url:line:col); Firefox/Safari: fn@url:line:col.
-    const match = line
-      .trim()
-      .match(
-        /^(?:at\s+)?(?:(.*?)\s*[@(])?((?:https?:\/\/|\/|webpack:|file:)[^\s]*?):(\d+):(\d+)\)?$/,
-      );
-    if (match && Number.isSafeInteger(+match[3]) && Number.isSafeInteger(+match[4])) {
+    // Linear-time parser: no backtracking regex
+    let trimmed = line.trim();
+    let match: RegExpMatchArray | null = null;
+    
+    // Check for "at " prefix and remove it
+    let start = 0;
+    if (trimmed.startsWith('at ')) {
+      start = 3;
+    }
+    
+    // Find the last occurrence of @ or ( to split function from URL
+    let funcEnd = -1;
+    for (let i = trimmed.length - 1; i >= start; i--) {
+      if (trimmed[i] === '@' || trimmed[i] === '(') {
+        funcEnd = i;
+        break;
+      }
+    }
+    
+    if (funcEnd === -1) continue;
+    
+    // Extract function name (everything before @ or ()
+    const func = trimmed.slice(start, funcEnd).trim();
+    
+    // Extract URL and line:col (everything after @ or ()
+    let urlPart = trimmed.slice(funcEnd + 1);
+    if (urlPart.endsWith(')')) {
+      urlPart = urlPart.slice(0, -1);
+    }
+    
+    // Check if URL starts with valid protocol or path
+    const validPrefix = urlPart.startsWith('http://') || urlPart.startsWith('https://') || 
+                        urlPart.startsWith('/') || urlPart.startsWith('webpack:') || 
+                        urlPart.startsWith('file:');
+    if (!validPrefix) continue;
+    
+    // Find last : for column number
+    const lastColon = urlPart.lastIndexOf(':');
+    if (lastColon === -1 || lastColon < 10) continue; // Colon should be after protocol
+    
+    // Find second-to-last : for line number
+    let secondLastColon = -1;
+    for (let i = lastColon - 1; i >= 0; i--) {
+      if (urlPart[i] === ':') {
+        secondLastColon = i;
+        break;
+      }
+    }
+    if (secondLastColon === -1) continue;
+    
+    // Extract URL, line, and column
+    const url = urlPart.slice(0, secondLastColon);
+    const lineStr = urlPart.slice(secondLastColon + 1, lastColon);
+    const colStr = urlPart.slice(lastColon + 1);
+    
+    const lineNum = parseInt(lineStr, 10);
+    const colNum = parseInt(colStr, 10);
+    
+    if (Number.isSafeInteger(lineNum) && Number.isSafeInteger(colNum)) {
       frames.push({
-        filename: match[2],
-        function: (match[1] || '').trim(),
-        line: +match[3],
-        column: +match[4],
+        filename: url,
+        function: func,
+        line: lineNum,
+        column: colNum,
       });
       if (frames.length === 50) break;
     }
