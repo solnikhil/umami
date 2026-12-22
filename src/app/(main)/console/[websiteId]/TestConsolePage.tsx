@@ -12,14 +12,14 @@ import { EventsChart } from '@/components/metrics/EventsChart';
 export function TestConsolePage({ websiteId }: { websiteId: string }) {
   const { data } = useWebsiteQuery(websiteId);
 
-  function handleRunScript() {
-    window.umami.track(props => ({
+  async function handleRunScript() {
+    await window.umami.track(props => ({
       ...props,
       url: '/page-view',
       referrer: 'https://www.google.com',
     }));
-    window.umami.track('track-event-no-data');
-    window.umami.track('track-event-with-data', {
+    await window.umami.track('track-event-no-data');
+    await window.umami.track('track-event-with-data', {
       test: 'test-data',
       boolean: true,
       booleanError: 'true',
@@ -39,33 +39,33 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
     });
   }
 
-  function handleRunRevenue() {
-    window.umami.track(props => ({
+  async function handleRunRevenue() {
+    await window.umami.track(props => ({
       ...props,
       url: '/checkout-cart',
       referrer: 'https://www.google.com',
     }));
-    window.umami.track('checkout-cart', {
+    await window.umami.track('checkout-cart', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
     });
-    window.umami.track('affiliate-link', {
+    await window.umami.track('affiliate-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
     });
-    window.umami.track('promotion-link', {
+    await window.umami.track('promotion-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
     });
-    window.umami.track('checkout-cart', {
+    await window.umami.track('checkout-cart', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'EUR',
     });
-    window.umami.track('promotion-link', {
+    await window.umami.track('promotion-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'EUR',
     });
-    window.umami.track('affiliate-link', {
+    await window.umami.track('affiliate-link', {
       item1: {
         productIdentity: 'ABC424',
         revenue: parseFloat((Math.random() * 10000).toFixed(2)),
