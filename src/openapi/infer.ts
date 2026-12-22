@@ -122,12 +122,28 @@ function getTag(path: string) {
 }
 
 function getPathParameters(path: string): ZodOpenApiParameterObject[] {
-  return [...path.matchAll(/\{([^}]+)}/g)].map(match => ({
-    name: match[1],
-    in: 'path',
-    required: true,
-    schema: { type: 'string' },
-  }));
+  const parameters: ZodOpenApiParameterObject[] = [];
+  let i = 0;
+  while (i < path.length) {
+    const openIdx = path.indexOf('{', i);
+    if (openIdx === -1) break;
+    
+    const closeIdx = path.indexOf('}', openIdx + 1);
+    if (closeIdx === -1) break;
+    
+    const name = path.slice(openIdx + 1, closeIdx);
+    if (name.length > 0) {
+      parameters.push({
+        name,
+        in: 'path',
+        required: true,
+        schema: { type: 'string' },
+      });
+    }
+    
+    i = closeIdx + 1;
+  }
+  return parameters;
 }
 
 function getQueryParameters(schema: InferredOpenApiSchema | undefined) {
