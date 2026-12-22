@@ -74,14 +74,14 @@ export function analyzeContractCoverage(
   const duplicateContracts = [...contractsByKey.entries()]
     .filter(([, contracts]) => contracts.length > 1)
     .map(([key, contracts]) => `${key} (${contracts.map(contract => contract.source).join(', ')})`)
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
   const duplicateOperationIds = [...contractsByOperationId.entries()]
     .filter(([, contracts]) => contracts.length > 1)
     .map(
       ([operationId, contracts]) =>
         `${operationId} (${contracts.map(contract => contract.source).join(', ')})`,
     )
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
   const contractedKeys = new Set(contractsByKey.keys());
   const explicitKeys = new Set(contracted.map(getOperationKey));
   const missing = relevantRoutes.filter(operation => !explicitKeys.has(getOperationKey(operation)));
@@ -101,7 +101,7 @@ export function analyzeContractCoverage(
       return `${getOperationKey(contract)} declares [${actual.join(', ')}], expected [${expected.join(', ')}] (${contract.source})`;
     })
     .filter((message): message is string => message !== null)
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 
   return {
     discovered: relevantRoutes,
