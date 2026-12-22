@@ -12,7 +12,7 @@ function useListChartsQuery(queryKey: string, path: string, idsInput: string[]) 
   const { timezone, canonicalizeTimezone } = useTimezone();
 
   const ids = useMemo(
-    () => Array.from(new Set(idsInput.map(id => id?.trim()).filter(Boolean))).sort(),
+    () => Array.from(new Set(idsInput.map(id => id?.trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
     [idsInput],
   );
   const resolvedTimezone = canonicalizeTimezone(timezone);
