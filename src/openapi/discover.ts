@@ -108,7 +108,7 @@ export async function discoverApiOperations(
   const program = ts.createProgram(parsedConfig.fileNames, parsedConfig.options);
   const checker = program.getTypeChecker();
 
-  for (const routeFile of routeFiles.sort()) {
+  for (const routeFile of routeFiles.sort((a, b) => a.localeCompare(b))) {
     const source =
       program.getSourceFile(routeFile) ??
       ts.createSourceFile(
