@@ -2,8 +2,34 @@ import { useConfig } from '@/components/hooks';
 import { FAVICON_URL, GROUPED_DOMAINS } from '@/lib/constants';
 
 function getHostName(url: string) {
-  const match = url.match(/^(?:https?:\/\/)?(?:[^@\n]+@)?([^:/\n?=]+)/im);
-  return match && match.length > 1 ? match[1] : null;
+  let str = url;
+  
+  // Remove protocol (http:// or https://)
+  const protoEnd = str.indexOf('://');
+  if (protoEnd !== -1) {
+    str = str.slice(protoEnd + 3);
+  }
+  
+  // Remove user@ part (if no newline in user part)
+  const atIndex = str.indexOf('@');
+  if (atIndex !== -1) {
+    const userPart = str.slice(0, atIndex);
+    if (!userPart.includes('\n')) {
+      str = str.slice(atIndex + 1);
+    }
+  }
+  
+  // Find where the hostname ends
+  let endIndex = str.length;
+  for (const char of [':', '/', '?', '=', '\n']) {
+    const idx = str.indexOf(char);
+    if (idx !== -1 && idx < endIndex) {
+      endIndex = idx;
+    }
+  }
+  
+  const hostName = str.slice(0, endIndex);
+  return hostName.length > 0 ? hostName : null;
 }
 
 export function Favicon({ domain, ...props }) {
