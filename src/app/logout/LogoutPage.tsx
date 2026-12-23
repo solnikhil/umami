@@ -23,7 +23,9 @@ export function LogoutPage() {
       }
     }
 
-    logout();
+    logout().catch((error) => {
+      console.error('Unexpected error during logout:', error);
+    });
   }, [router, post]);
 
   return null;
