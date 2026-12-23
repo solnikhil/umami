@@ -1,6 +1,9 @@
+import debug from 'debug';
 import { useEffect, useState } from 'react';
 import { httpGet } from '@/lib/fetch';
 import enUS from '../../../public/intl/country/en-US.json';
+
+const log = debug('umami:countryNames');
 
 const countryNames = {
   'en-US': enUS,
@@ -22,7 +25,7 @@ export function useCountryNames(locale: string) {
 
   useEffect(() => {
     if (!countryNames[locale]) {
-      loadData(locale);
+      loadData(locale).catch(e => log(e));
     } else {
       setList(countryNames[locale]);
     }
