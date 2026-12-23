@@ -532,7 +532,7 @@ type MetricEntry = PerformanceEntry & {
   const init = () => {
     if (!initialized) {
       initialized = true;
-      if (autoPageview) track();
+      if (autoPageview) track().catch(() => null);
       handlePathChanges();
       handleClicks();
       if (perf) initPerformance();
