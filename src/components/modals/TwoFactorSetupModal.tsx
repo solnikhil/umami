@@ -101,9 +101,9 @@ export function TwoFactorSetupModal({ required, onClose }: TwoFactorSetupModalPr
     onClose?.();
   };
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (manualKey) {
-      navigator.clipboard.writeText(manualKey);
+      await navigator.clipboard.writeText(manualKey);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
