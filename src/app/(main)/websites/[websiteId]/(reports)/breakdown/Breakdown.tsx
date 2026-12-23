@@ -65,7 +65,7 @@ export function Breakdown({ websiteId, selectedFields = [], startDate, endDate }
           <DataColumn id="visitDuration" label={t(labels.visitDuration)} align="end" width="120px">
             {row => {
               const n = row?.totaltime / row?.visits;
-              return `${+n < 0 ? '-' : ''}${formatShortTime(Math.abs(~~n), ['m', 's'], ' ')}`;
+              return `${+n < 0 ? '-' : ''}${formatShortTime(Math.abs(Math.trunc(n)), ['m', 's'], ' ')}`;
             }}
           </DataColumn>
         </DataTable>
