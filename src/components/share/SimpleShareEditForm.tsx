@@ -47,7 +47,9 @@ export function SimpleShareEditForm({
       }
     };
 
-    loadShare();
+    loadShare().catch(error => {
+      console.error('Failed to load share:', error);
+    });
   }, [get, modified, shareId]);
 
   const handleSubmit = async (data: { name: string; allowFilter?: boolean; theme?: string }) => {
