@@ -22,7 +22,9 @@ export function useLanguageNames(locale) {
 
   useEffect(() => {
     if (!languageNames[locale]) {
-      loadData(locale);
+      loadData(locale).catch(() => {
+        setList(enUS);
+      });
     } else {
       setList(languageNames[locale]);
     }
