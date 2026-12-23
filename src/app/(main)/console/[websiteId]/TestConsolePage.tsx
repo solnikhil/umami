@@ -97,6 +97,8 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
         },
       },
       array: [1, 2, 3],
+    }).catch(error => {
+      console.error('Failed to identify user:', error);
     });
   }
 
