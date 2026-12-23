@@ -39,33 +39,33 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
     });
   }
 
-  function handleRunRevenue() {
-    window.umami.track(props => ({
+  async function handleRunRevenue() {
+    await window.umami.track(props => ({
       ...props,
       url: '/checkout-cart',
       referrer: 'https://www.google.com',
     }));
-    window.umami.track('checkout-cart', {
+    await window.umami.track('checkout-cart', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
     });
-    window.umami.track('affiliate-link', {
+    await window.umami.track('affiliate-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
     });
-    window.umami.track('promotion-link', {
+    await window.umami.track('promotion-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
     });
-    window.umami.track('checkout-cart', {
+    await window.umami.track('checkout-cart', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'EUR',
     });
-    window.umami.track('promotion-link', {
+    await window.umami.track('promotion-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'EUR',
     });
-    window.umami.track('affiliate-link', {
+    await window.umami.track('affiliate-link', {
       item1: {
         productIdentity: 'ABC424',
         revenue: parseFloat((Math.random() * 10000).toFixed(2)),
