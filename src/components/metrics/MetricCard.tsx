@@ -52,7 +52,7 @@ export const MetricCard = ({
   const xSpring = useSpring(0, { stiffness: 170, damping: 26 });
   const pctSpring = useSpring(0, { stiffness: 170, damping: 26 });
   const valueText = useTransform(xSpring, n => formatValue(n));
-  const pctText = useTransform(pctSpring, n => `${Math.abs(~~n)}%`);
+  const pctText = useTransform(pctSpring, n => `${Math.abs(Math.trunc(n))}%`);
 
   useEffect(() => {
     if (reducedMotion) xSpring.jump(x);
@@ -119,7 +119,7 @@ export const MetricCard = ({
       </Text>
       {showChange && (
         <ChangeLabel value={change} title={formatValue(change)} reverseColors={reverseColors}>
-          <AnimatedDiv>{reducedMotion ? `${Math.abs(~~p)}%` : pctText}</AnimatedDiv>
+          <AnimatedDiv>{reducedMotion ? `${Math.abs(Math.trunc(p))}%` : pctText}</AnimatedDiv>
         </ChangeLabel>
       )}
       {footer}
