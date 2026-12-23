@@ -44,27 +44,27 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
       ...props,
       url: '/checkout-cart',
       referrer: 'https://www.google.com',
-    }));
+    })).catch(() => { console.error('Failed to track event'); });
     window.umami.track('checkout-cart', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
-    });
+    }).catch(() => { console.error('Failed to track event'); });
     window.umami.track('affiliate-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
-    });
+    }).catch(() => { console.error('Failed to track event'); });
     window.umami.track('promotion-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'USD',
-    });
+    }).catch(() => { console.error('Failed to track event'); });
     window.umami.track('checkout-cart', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'EUR',
-    });
+    }).catch(() => { console.error('Failed to track event'); });
     window.umami.track('promotion-link', {
       revenue: parseFloat((Math.random() * 1000).toFixed(2)),
       currency: 'EUR',
-    });
+    }).catch(() => { console.error('Failed to track event'); });
     window.umami.track('affiliate-link', {
       item1: {
         productIdentity: 'ABC424',
@@ -76,7 +76,7 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
         revenue: parseFloat((Math.random() * 10000).toFixed(2)),
         currency: 'JPY',
       },
-    });
+    }).catch(() => { console.error('Failed to track event'); });
   }
 
   function handleRunIdentify() {
