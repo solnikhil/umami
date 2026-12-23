@@ -57,7 +57,7 @@ export function ShareEditForm({
         setIsLoading(false);
       }
     };
-    loadShare();
+    loadShare().catch(e => console.error('Failed to load share:', e));
   }, [shareId, modified]);
 
   const handleSubmit = async (data: any) => {
